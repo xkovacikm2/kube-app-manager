@@ -73,6 +73,7 @@ func mapWebEndpointList(resourceList []unstructured.Unstructured) []apps.Applica
 			Description: readSpecString(specObject, "description"),
 			URL:         readSpecString(specObject, "url"),
 			Icon:        readSpecString(specObject, "icon"),
+			Slug:        readSpecString(specObject, "slug"),
 		})
 	}
 

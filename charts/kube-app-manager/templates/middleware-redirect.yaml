@@ -1,4 +1,4 @@
-{{- if .Values.ingressRoute.enabled }}
+{{- if and .Values.ingressRoute.enabled (not .Values.ingressRoute.httpOnly) }}
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:

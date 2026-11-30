@@ -12,8 +12,10 @@ spec:
   routes:
     - kind: Rule
       match: Host(`{{ .Values.ingressRoute.host }}`) && PathPrefix(`/apps`)
+      {{- if not .Values.ingressRoute.httpOnly }}
       middlewares:
         - name: {{ include "kube-app-manager.fullname" . }}-redirect-https
+      {{- end }}
       services:
         - name: {{ include "kube-app-manager.fullname" . }}
           port: {{ .Values.service.port }}
