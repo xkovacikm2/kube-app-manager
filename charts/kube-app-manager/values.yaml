@@ -18,6 +18,7 @@ service:
 
 ingressRoute:
   enabled: true
+  httpOnly: false
   host: apps.example.local
   webEntryPoint: web
   websecureEntryPoint: websecure

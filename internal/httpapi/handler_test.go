@@ -28,6 +28,7 @@ func Test_handleApps_success(t *testing.T) {
 		Description: "Main portal",
 		URL:         "https://portal.example.com",
 		Icon:        "https://portal.example.com/icon.png",
+		Slug:        "portal",
 	}}})
 
 	request := httptest.NewRequest(http.MethodGet, "/apps", nil)
@@ -39,7 +40,7 @@ func Test_handleApps_success(t *testing.T) {
 		t.Fatalf("expected status %d, got %d", http.StatusOK, responseRecorder.Code)
 	}
 
-	expectedBody := "[{\"name\":\"portal\",\"description\":\"Main portal\",\"url\":\"https://portal.example.com\",\"icon\":\"https://portal.example.com/icon.png\"}]\n"
+	expectedBody := "[{\"name\":\"portal\",\"description\":\"Main portal\",\"url\":\"https://portal.example.com\",\"icon\":\"https://portal.example.com/icon.png\",\"slug\":\"portal\"}]\n"
 	if responseRecorder.Body.String() != expectedBody {
 		t.Fatalf("unexpected body: %s", responseRecorder.Body.String())
 	}

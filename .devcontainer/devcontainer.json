@@ -10,10 +10,6 @@
         "source=${localEnv:HOME}${localEnv:USERPROFILE}/.kube/config-kovkotop,target=/home/vscode/.kube/config,type=bind,readonly"
     ],
     "features": {
-        "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
-            "moby": false,
-            "dockerCompose": false
-        },
         "ghcr.io/devcontainers-extra/features/go-task:1": {},
         "ghcr.io/devcontainers-extra/features/uv:1": {}
     },
